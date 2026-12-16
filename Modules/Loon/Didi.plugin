@@ -1,0 +1,19 @@
+#!name = 滴滴出行首页精简
+#!desc = 移除首页「靠谱租车」「省心包车」「滴滴酒店」「热门活动推荐」板块
+#!author = 大橘为重
+#!tag = 去广告
+#!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DiDi.png
+#!loon_version = 3.5.4(1028)
+
+[Argument]
+hide_rental = switch,true,tag=隐藏「靠谱租车」,desc=开启后移除首页「靠谱租车·好车贵必赔」板块
+hide_chartered = switch,true,tag=隐藏「省心包车」,desc=开启后移除首页「省心包车·长途更划算」板块
+hide_hotel = switch,true,tag=隐藏「滴滴酒店」,desc=开启后移除首页「滴滴酒店·省钱就近住」板块
+hide_activity = switch,true,tag=隐藏「热门活动推荐」,desc=开启后移除首页「热门活动推荐」板块
+hide_ads = switch,false,tag=隐藏横幅/营销广告卡片,desc=开启后移除首页横幅与营销广告卡片
+
+[Script]
+http-response ^https?:\/\/conf\.diditaxi\.com\.cn\/homepage\/v1\/(?:other\/(?:fast|slow)|core) script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/Didi.js, requires-body=true, timeout=10, argument=[{hide_rental},{hide_chartered},{hide_hotel},{hide_activity},{hide_ads}], tag=滴滴首页精简
+
+[Mitm]
+hostname = conf.diditaxi.com.cn

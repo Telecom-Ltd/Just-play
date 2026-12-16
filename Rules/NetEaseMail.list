@@ -1,0 +1,9 @@
+# 网易邮箱（邮箱大师）分流规则集
+# 2026-12-15 实机抓包整理：收信/配置/图片/验证域名
+DOMAIN-SUFFIX,163.com
+DOMAIN-SUFFIX,126.com
+DOMAIN-SUFFIX,126.net
+DOMAIN-SUFFIX,127.net
+DOMAIN-SUFFIX,yeah.net
+DOMAIN-SUFFIX,188.com
+DOMAIN-SUFFIX,netease.com
