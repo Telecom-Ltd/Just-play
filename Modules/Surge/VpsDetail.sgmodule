@@ -7,4 +7,4 @@
 VPS 详情 = title="VPS 详情",content="点击刷新获取详情",style=info,script-name=vps-detail,update-interval=300
 
 [Script]
-vps-detail = type=generic,timeout=20,script-path=https://{{{host}}}/vps-detail-v9.js,script-update-interval=0
+vps-detail = type=generic,timeout=20,script-path=https://{{{host}}}/vps-detail-v10.js,script-update-interval=0
