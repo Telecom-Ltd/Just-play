@@ -1,5 +1,5 @@
 #!name=WiFi万能钥匙去广告
-#!desc=拦截资讯/推送/广告子域名，广场与赚钱页内容将无法加载。底栏为原生界面，模块无法隐藏标签本身。v1.0.0
+#!desc=拦截资讯/推送/广告子域名，广场与赚钱页内容将无法加载。底栏为原生界面，模块无法隐藏标签本身。v1.1.0
 #!author=大橘为重
 #!category=Advertising
 
@@ -15,3 +15,10 @@ DOMAIN-SUFFIX,wkanc.51y5.net,REJECT
 DOMAIN-SUFFIX,cdsget.51y5.net,REJECT
 DOMAIN-SUFFIX,cds.51y5.net,REJECT
 DOMAIN-SUFFIX,miniapp.51y5.net,REJECT
+DOMAIN-SUFFIX,lsttnews.com,REJECT
+DOMAIN-SUFFIX,wkanx.com,REJECT
+DOMAIN-SUFFIX,aishuttler.com,REJECT
+DOMAIN-SUFFIX,y5kfpt.com,REJECT
+DOMAIN-SUFFIX,y5coin.com,REJECT
+DOMAIN-SUFFIX,adkwai.com,REJECT
+DOMAIN-SUFFIX,kuaishouzt.com,REJECT
