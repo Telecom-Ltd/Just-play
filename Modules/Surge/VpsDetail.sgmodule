@@ -1,5 +1,5 @@
 #!name=VPS 详情
-#!desc=伦敦 VPS 状态面板: 运行时间 / CPU / 内存 / 磁盘 / 网络 / 本月流量, 每 5 分钟自动刷新, 点击面板可手动刷新。安装时在参数 host 里填你自己的模块托管域名。
+#!desc=伦敦 + 巴黎 VPS 状态面板: 运行时间 / CPU / 内存 / 磁盘 / 网络 / 本月流量, 每 5 分钟自动刷新, 点击面板可手动刷新。安装时在参数 host 里填你自己的模块托管域名。
 #!category=Panel
 #!arguments=host:YOUR_HOST
 
@@ -7,4 +7,4 @@
 VPS 详情 = title="VPS 详情",content="点击刷新获取详情",style=info,script-name=vps-detail,update-interval=300
 
 [Script]
-vps-detail = type=generic,timeout=20,script-path=https://{{{host}}}/vps-detail-v8.js,script-update-interval=0
+vps-detail = type=generic,timeout=20,script-path=https://{{{host}}}/vps-detail-v9.js,script-update-interval=0
