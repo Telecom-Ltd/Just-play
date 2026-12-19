@@ -1,0 +1,12 @@
+#!name=本机开发服务回环
+#!desc=让 10.7.0.1 进入 Surge 的 TUN 并回环到本机，替代 LocalDevVPN（需开启增强模式；新版 Surge 已移除 reflect，此版本装上不生效）
+#!author=bb（原版）/ 大橘为重（Surge 转换）
+#!icon=https://raw.githubusercontent.com/ios151/Rewrite/refs/heads/main/dev-loopback/modules/dev-loopback.png
+#!category=Dev Tools
+
+[General]
+ipv6-vif = disabled
+tun-included-routes = %INSERT% 10.7.0.1/32
+
+[IP Rewrite]
+10.7.0.1 = reflect
