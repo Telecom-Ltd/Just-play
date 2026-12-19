@@ -84,6 +84,7 @@
     "tab_hide_chaowan",
     "mine_hide_coupon_card",
     "bottom_hide_video",
+    "tab_hide_all",
   ];
 
   function parseArgs() {
@@ -209,7 +210,8 @@
     if (!tab || typeof tab !== "object") return false;
     const tid = String(tab.tabId || "").toLowerCase();
     const txt = String(tab.text || "").trim();
-    if (tid === "subscribe" || tid === "recommend") return false;
+    if (tid === "subscribe" || tid === "recommend" || txt === "推荐" || txt === "关注") return false;
+    if (CFG.tab_hide_all) return true;
     if (CFG.tab_hide_shangou && (tid === "eleme" || txt.includes("闪购"))) return true;
     if (CFG.tab_hide_guobu && (tid === "zhengfubutie" || txt === "国补")) return true;
     if (CFG.tab_hide_double12 && (txt.includes("双12") || txt.includes("双11") || txt.includes("大促") || tid === "1000000100100614527")) return true;
