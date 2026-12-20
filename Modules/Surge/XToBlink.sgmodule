@@ -1,0 +1,14 @@
+#!name=X 链接跳转 Blink
+#!desc=点击 x.com / twitter.com 的帖子、主页、文章链接 (含 t.co 短链) 时, 自动跳转到第三方客户端 Blink 打开。只拦截页面导航, 不影响 API 请求; 链接加 ?blink_redirect=0 可临时走网页版。需要 Surge MITM 已开启且 CA 证书已信任。注意: 若官方 X 还装着, 系统会优先用通用链接打开官方 X, 需卸载官方 X 才能跳 Blink。
+#!category=Enhancements
+#!homepage=https://github.com/Telecom-Ltd/Just-play
+#!icon=https://telecom-ltd.github.io/Just-play/Modules/Surge/XToBlink.png?v=3
+#!arguments=PREFIX:"blink://open"
+#!arguments-desc=PREFIX 为第三方客户端深链前缀, 默认 Blink 的 blink://open。以后换其他第三方 X 客户端时, 改成对方的深链前缀即可 (路径格式需与 Blink 一致: /post/<id>、/profile/<用户名>、/article/<id>)。
+
+[Script]
+x-to-blink = type=http-request, pattern=^https://(www\.|mobile\.)?(x|twitter)\.com/, script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/x-to-blink-v1.js, timeout=5, argument={{{PREFIX}}}
+tco-to-blink = type=http-response, pattern=^https://t\.co/, requires-body=0, script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/x-to-blink-v1.js, timeout=5, argument={{{PREFIX}}}
+
+[MITM]
+hostname = %APPEND% x.com, www.x.com, mobile.x.com, twitter.com, www.twitter.com, mobile.twitter.com, t.co
