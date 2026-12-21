@@ -26,7 +26,7 @@ function (err, resp, data) {
   var d = null;
   try { d = (!err && data) ? JSON.parse(data) : null; } catch (e) { d = null; }
   if (!d || !d.ok) {
-    $done({ title: "节点质量监控", content: "监控数据暂时取不到\n稍后点一下刷新",
+    $done({ title: "内存监控", content: "监控数据暂时取不到\n稍后点一下刷新",
             style: "error", icon: "waveform.path.ecg", "icon-color": "#EF4444" });
     return;
   }
@@ -55,6 +55,6 @@ function (err, resp, data) {
   var style = (bad > 0 || mem >= 45 || d.mode !== "rule") ? "error"
             : (mem >= 35 || stale) ? "info" : "good";
   var color = style === "error" ? "#EF4444" : style === "info" ? "#F59E0B" : "#22C55E";
-  $done({ title: "节点质量监控", content: lines.join("\n"), style: style,
+  $done({ title: "内存监控", content: lines.join("\n"), style: style,
           icon: "waveform.path.ecg", "icon-color": color });
 });

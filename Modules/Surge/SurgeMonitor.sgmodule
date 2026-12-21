@@ -4,7 +4,7 @@
 #!category=Panel
 
 [Panel]
-节点质量 = title="节点质量监控",content="加载中",style=info,script-name=surge-monitor-panel,update-interval=60
+节点质量 = title="内存监控",content="加载中",style=info,script-name=surge-monitor-panel,update-interval=60
 
 [Script]
 surge-monitor-panel = type=generic,timeout=20,script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/surge-monitor-panel.js,script-update-interval=0
