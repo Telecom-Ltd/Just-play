@@ -1,13 +1,11 @@
 #!name=监控面板
-#!desc=活跃连接打断 + 内存流量 Tailscale 实时监控。安装时 api_key 填 Surge 的 HTTP API 密钥（配置 http-api 里 @ 前面的部分），kill_regex 为打断匹配正则。v1.0.0
+#!desc=活跃连接打断。kill_regex 为打断匹配正则。v1.1.0
 #!author=Tom
 #!category=Panel
-#!arguments=api_key:YOUR_API_KEY,kill_regex:.*
+#!arguments=kill_regex:.*
 
 [Panel]
 活跃打断 = title="活跃连接",content="点击打断",style=info,script-name=kill-panel,update-interval=0
-内存流量 = title="内存流量 Tailscale实时监控",content="加载中",style=info,script-name=monitor-panel,update-interval=60
 
 [Script]
 kill-panel = type=generic,timeout=20,script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/kill-panel.js,script-update-interval=0,argument=kill_regex={{{kill_regex}}}
-monitor-panel = type=generic,timeout=20,script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/monitor-panel.js,script-update-interval=0,argument=api_key={{{api_key}}}
