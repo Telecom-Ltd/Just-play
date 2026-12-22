@@ -47,8 +47,8 @@ function (err, resp, data) {
     return n;
   }
   function row(left, right) {
-    var pad = Math.max(2, 19 - w(left)), sp = "";
-    for (var i = 0; i < pad; i++) sp += " ";
+    var pad = Math.max(1, Math.round((19 - w(left)) / 2)), sp = "";
+    for (var i = 0; i < pad; i++) sp += "\u3000";
     return left + sp + right;
   }
   var stale = d.updated && (Date.now() / 1000 - d.updated > 180);
