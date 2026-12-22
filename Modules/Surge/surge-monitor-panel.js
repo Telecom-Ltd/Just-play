@@ -1,14 +1,21 @@
-// Surge 节点质量监控面板：数据来自每分钟运行的监控服务汇总
-// （地区延迟/内存/状态/日志/资源），本脚本只负责展示。
-var FLAGS = {
-  "Japan": "🇯🇵 日本", "Hong Kong": "🇭🇰 香港", "Singapore": "🇸🇬 新加坡",
-  "Taiwan": "🇹🇼 台湾", "United States": "🇺🇸 美国", "Korea": "🇰🇷 韩国",
-  "United Kingdom": "🇬🇧 英国"
+// Surge 内存监控面板：数据来自每分钟运行的监控服务汇总
+// （流量/内存/出口/状态），本脚本只负责展示。
+var REGION_CN = {
+  "Japan": "日本", "Hong Kong": "香港", "Singapore": "新加坡",
+  "Taiwan": "台湾", "United States": "美国", "Korea": "韩国",
+  "United Kingdom": "英国"
 };
 function bar(p) {
   var n = Math.round(Math.min(1, p) * 10), s = "";
   for (var i = 0; i < 10; i++) s += i < n ? "▮" : "▯";
   return s;
+}
+function bytes(b) {
+  if (b == null) return "-";
+  if (b >= 1073741824) return (b / 1073741824).toFixed(2) + " GB";
+  if (b >= 1048576) return (b / 1048576).toFixed(1) + " MB";
+  if (b >= 1024) return (b / 1024).toFixed(1) + " KB";
+  return b + " B";
 }
 function uptime(s) {
   if (!s && s !== 0) return "-";
@@ -16,11 +23,12 @@ function uptime(s) {
       m = Math.floor(s % 3600 / 60);
   return d > 0 ? d + "天" + h + "小时" : h > 0 ? h + "小时" + m + "分钟" : m + "分钟";
 }
-function hhmmss(ts) {
+function hhmm(ts) {
   var d = new Date(ts * 1000);
   function p(n) { return (n < 10 ? "0" : "") + n; }
-  return p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+  return p(d.getHours()) + ":" + p(d.getMinutes());
 }
+function region(name) { return REGION_CN[name] || name || "-"; }
 $httpClient.get({ url: "https://probe.vrrc.ccwu.cc/api/surge-monitor", timeout: 15 },
 function (err, resp, data) {
   var d = null;
@@ -30,29 +38,26 @@ function (err, resp, data) {
             style: "error", icon: "waveform.path.ecg", "icon-color": "#EF4444" });
     return;
   }
-  var lines = [], bad = 0;
   var mem = d.memory_mb || 0;
-  lines.push("内存 " + mem + " / 50 MB " + bar(mem / 50) +
-             (d.memory_peak_mb ? " 峰值 " + d.memory_peak_mb : ""));
-  lines.push((d.profile || "-") + " · " + (d.mode === "rule" ? "规则模式" : d.mode) +
-             " · 运行 " + uptime(d.uptime_sec) +
-             " · 活跃 " + (d.active_requests != null ? d.active_requests : "-"));
-  var cells = (d.regions || []).map(function (r) {
-    if (!r.ok) bad++;
-    return (FLAGS[r.name] || r.name) + " " + (r.ok ? (r.ms != null ? r.ms + "ms" : "正常") : "✗ 异常");
-  });
-  for (var i = 0; i < cells.length; i += 2) {
-    lines.push(cells[i] + (cells[i + 1] ? "   " + cells[i + 1] : ""));
-  }
+  var pct = Math.round(mem / 50 * 100);
+  var g = d.groups || {};
+  var lines = [];
+  lines.push("↓ 下载 " + bytes(d.download_bytes) + "    ↑ 上传 " + bytes(d.upload_bytes));
+  lines.push("内存 " + pct + "%  " + mem + " MB  " + bar(mem / 50));
+  lines.push("出口 " + region(g.exit) +
+             " · 活跃 " + (d.active_requests != null ? d.active_requests : "-") +
+             " · DNS缓存 " + (d.dns_cache != null ? d.dns_cache : "-"));
+  lines.push("运行 " + uptime(d.uptime_sec) +
+             " · 日志警告 " + (d.log_warn_err != null ? d.log_warn_err : "-") +
+             " · " + (d.mode === "rule" ? "规则模式" : d.mode));
+  lines.push("Muse " + region(g.Muse) + " · ChatGPT " + region(g.chatgpt));
+  lines.push("Telegram " + region(g.telegram) + " · X " + region(g.x));
   if (d.switched && d.switched.length) {
     lines.push("已自动切换：" + d.switched.join("、") + " → Fallback");
   }
-  lines.push("日志警告 " + (d.log_warn_err != null ? d.log_warn_err : "-") +
-             " · 资源 " + (d.external_ready != null ? d.external_ready + "/" + d.external_total : "-") +
-             " · 模块 " + (d.modules_enabled != null ? d.modules_enabled : "-"));
   var stale = d.updated && (Date.now() / 1000 - d.updated > 180);
-  lines.push("更新 " + (d.updated ? hhmmss(d.updated) : "-") + (stale ? "（数据延迟）" : ""));
-  var style = (bad > 0 || mem >= 45 || d.mode !== "rule") ? "error"
+  lines.push("更新 " + (d.updated ? hhmm(d.updated) : "-") + (stale ? "（数据延迟）" : ""));
+  var style = (mem >= 45 || d.mode !== "rule") ? "error"
             : (mem >= 35 || stale) ? "info" : "good";
   var color = style === "error" ? "#EF4444" : style === "info" ? "#F59E0B" : "#22C55E";
   $done({ title: "内存监控", content: lines.join("\n"), style: style,
