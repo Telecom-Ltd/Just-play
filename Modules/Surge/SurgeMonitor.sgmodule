@@ -1,10 +1,10 @@
-#!name=节点质量监控
-#!desc=七个地区延迟、Surge 内存占用、运行状态、日志警告与外部资源就绪情况，每分钟更新。地区异常时服务组自动切换到 Fallback 并在此显示。v1.0.0
+#!name=Surge 状态
+#!desc=累计下载/上传、Surge 内存占用、出口与各策略组地区、活跃连接、DNS 缓存、运行时间与日志警告，每分钟更新。v1.1.0
 #!author=Tom
 #!category=Panel
 
 [Panel]
-节点质量 = title="内存监控",content="加载中",style=info,script-name=surge-monitor-panel,update-interval=60
+节点质量 = title="Surge 状态",content="加载中",style=info,script-name=surge-monitor-panel,update-interval=60
 
 [Script]
 surge-monitor-panel = type=generic,timeout=20,script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/surge-monitor-panel.js,script-update-interval=0

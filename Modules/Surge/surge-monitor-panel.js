@@ -1,4 +1,4 @@
-// Surge 内存监控面板：数据来自每分钟运行的监控服务汇总
+// Surge 状态面板：数据来自每分钟运行的监控服务汇总
 // （流量/内存/出口/状态），本脚本只负责展示。
 var REGION_CN = {
   "Japan": "日本", "Hong Kong": "香港", "Singapore": "新加坡",
@@ -34,7 +34,7 @@ function (err, resp, data) {
   var d = null;
   try { d = (!err && data) ? JSON.parse(data) : null; } catch (e) { d = null; }
   if (!d || !d.ok) {
-    $done({ title: "内存监控", content: "监控数据暂时取不到\n稍后点一下刷新",
+    $done({ title: "Surge 状态", content: "监控数据暂时取不到\n稍后点一下刷新",
             style: "error", icon: "waveform.path.ecg", "icon-color": "#EF4444" });
     return;
   }
@@ -60,6 +60,6 @@ function (err, resp, data) {
   var style = (mem >= 45 || d.mode !== "rule") ? "error"
             : (mem >= 35 || stale) ? "info" : "good";
   var color = style === "error" ? "#EF4444" : style === "info" ? "#F59E0B" : "#22C55E";
-  $done({ title: "内存监控", content: lines.join("\n"), style: style,
+  $done({ title: "Surge 状态", content: lines.join("\n"), style: style,
           icon: "waveform.path.ecg", "icon-color": color });
 });
