@@ -54,7 +54,7 @@ function (err, resp, data) {
   var stale = d.updated && (Date.now() / 1000 - d.updated > 180);
   var lines = [];
   lines.push(row("↓ " + bytes(d.download_bytes), "↑ " + bytes(d.upload_bytes)));
-  lines.push(row("内存 " + pct + "%  " + mem + " MB", bar(mem / 50)));
+  lines.push("内存 " + pct + "%  " + mem + " MB " + bar(mem / 50));
   lines.push(row("出口 " + region(g.exit),
                  "活跃 " + (d.active_requests != null ? d.active_requests : "-")));
   lines.push(row("Muse " + region(g.Muse), "ChatGPT " + region(g.chatgpt)));
