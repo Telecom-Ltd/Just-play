@@ -41,22 +41,30 @@ function (err, resp, data) {
   var mem = d.memory_mb || 0;
   var pct = Math.round(mem / 50 * 100);
   var g = d.groups || {};
+  function w(str) {
+    var n = 0;
+    for (var i = 0; i < str.length; i++) n += str.charCodeAt(i) > 255 ? 2 : 1;
+    return n;
+  }
+  function row(left, right) {
+    var pad = Math.max(2, 19 - w(left)), sp = "";
+    for (var i = 0; i < pad; i++) sp += " ";
+    return left + sp + right;
+  }
+  var stale = d.updated && (Date.now() / 1000 - d.updated > 180);
   var lines = [];
-  lines.push("↓ 下载 " + bytes(d.download_bytes) + "    ↑ 上传 " + bytes(d.upload_bytes));
-  lines.push("内存 " + pct + "%  " + mem + " MB  " + bar(mem / 50));
-  lines.push("出口 " + region(g.exit) +
-             " · 活跃 " + (d.active_requests != null ? d.active_requests : "-") +
-             " · DNS缓存 " + (d.dns_cache != null ? d.dns_cache : "-"));
-  lines.push("运行 " + uptime(d.uptime_sec) +
-             " · 日志警告 " + (d.log_warn_err != null ? d.log_warn_err : "-") +
-             " · " + (d.mode === "rule" ? "规则模式" : d.mode));
-  lines.push("Muse " + region(g.Muse) + " · ChatGPT " + region(g.chatgpt));
-  lines.push("Telegram " + region(g.telegram) + " · X " + region(g.x));
+  lines.push(row("↓ " + bytes(d.download_bytes), "↑ " + bytes(d.upload_bytes)));
+  lines.push(row("内存 " + pct + "%  " + mem + " MB", bar(mem / 50)));
+  lines.push(row("出口 " + region(g.exit),
+                 "活跃 " + (d.active_requests != null ? d.active_requests : "-")));
+  lines.push(row("Muse " + region(g.Muse), "ChatGPT " + region(g.chatgpt)));
+  lines.push(row("Telegram " + region(g.telegram), "X " + region(g.x)));
+  lines.push(row("运行 " + uptime(d.uptime_sec),
+                 "更新 " + (d.updated ? hhmm(d.updated) : "-") + (stale ? "（延迟）" : "")));
+  if (d.mode !== "rule") lines.push("⚠ 当前不是规则模式：" + d.mode);
   if (d.switched && d.switched.length) {
     lines.push("已自动切换：" + d.switched.join("、") + " → Fallback");
   }
-  var stale = d.updated && (Date.now() / 1000 - d.updated > 180);
-  lines.push("更新 " + (d.updated ? hhmm(d.updated) : "-") + (stale ? "（数据延迟）" : ""));
   var style = (mem >= 45 || d.mode !== "rule") ? "error"
             : (mem >= 35 || stale) ? "info" : "good";
   var color = style === "error" ? "#EF4444" : style === "info" ? "#F59E0B" : "#22C55E";
