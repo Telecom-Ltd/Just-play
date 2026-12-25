@@ -1,5 +1,5 @@
 #!name=Surge 状态
-#!desc=累计下载/上传、Surge 内存占用、出口与各策略组地区、活跃连接、DNS 缓存、运行时间与日志警告，每分钟更新。v1.1.3
+#!desc=累计下载/上传、Surge 内存占用、出口与各策略组地区、活跃连接、DNS 缓存、运行时间与日志警告，每分钟更新。v1.1.4
 #!author=Tom
 #!category=Panel
 
@@ -7,4 +7,4 @@
 节点质量 = title="Surge 状态",content="加载中",style=info,script-name=surge-monitor-panel,update-interval=60
 
 [Script]
-surge-monitor-panel = type=generic,timeout=20,script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/surge-monitor-panel.js?v=5,script-update-interval=0
+surge-monitor-panel = type=generic,timeout=20,script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/surge-monitor-panel.js?v=6,script-update-interval=0

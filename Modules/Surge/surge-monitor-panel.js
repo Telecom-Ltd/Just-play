@@ -29,7 +29,7 @@ function hhmm(ts) {
   return p(d.getHours()) + ":" + p(d.getMinutes());
 }
 function region(name) { return REGION_CN[name] || name || "-"; }
-$httpClient.get({ url: "https://probe.vrrc.ccwu.cc/api/surge-monitor", timeout: 15 },
+$httpClient.get({ url: "https://82-108-73-22.sslip.io/surge-panel.json", timeout: 15 },
 function (err, resp, data) {
   var d = null;
   try { d = (!err && data) ? JSON.parse(data) : null; } catch (e) { d = null; }
@@ -63,7 +63,7 @@ function (err, resp, data) {
                  "更新 " + (d.updated ? hhmm(d.updated) : "-") + (stale ? "（延迟）" : "")));
   if (d.mode !== "rule") lines.push("⚠ 当前不是规则模式：" + d.mode);
   if (d.switched && d.switched.length) {
-    lines.push("已自动切换：" + d.switched.join("、") + " → Fallback");
+    lines.push("已自动切换：" + d.switched.join("、") + "");
   }
   var style = (mem >= 45 || d.mode !== "rule") ? "error"
             : (mem >= 35 || stale) ? "info" : "good";
