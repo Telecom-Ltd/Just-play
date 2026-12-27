@@ -12,7 +12,7 @@
   var DEFAULTS = {
     splash: true, ride_promo: true, ride_benefit: true, ride_skin: true,
     ride_tips: true, home_msg: true, home_bubble: false, home_layer: false,
-    explore_card: false
+    explore_card: false, ride_task: true, ride_union: true, ride_coupon_bubble: true
   };
   function toBool(v, def) {
     if (v === undefined || v === null || v === "") return def;
@@ -67,10 +67,21 @@
   }
 
   if (url.indexOf("/ws/promotion-web/resource") !== -1) {
-    if (CFG.ride_promo && j.data) {
-      clear(j.data, "banner");
-      if (j.data.config) { clear(j.data.config, "first"); clear(j.data.config, "second"); clear(j.data.config, "third"); }
+    if (j.data && Array.isArray(j.data.banner)) {
+      if (CFG.ride_promo) { clear(j.data, "banner"); }
+      else {
+        var before = j.data.banner.length;
+        j.data.banner = j.data.banner.filter(function (b) {
+          if (CFG.ride_task && b && b.banner_type === "task") return false;
+          if (CFG.ride_union && b && b.banner_type === "union") return false;
+          return true;
+        });
+        if (j.data.banner.length !== before) changed = true;
+      }
+      if (CFG.ride_promo && j.data.config) { clear(j.data.config, "first"); clear(j.data.config, "second"); clear(j.data.config, "third"); }
     }
+  } else if (url.indexOf("/ws/boss/order/car/king_toolbox_car_bubble") !== -1) {
+    if (CFG.ride_coupon_bubble && j.data) { j.data = {}; changed = true; }
   } else if (url.indexOf("/ws/boss/order_web/friendly_information") !== -1) {
     var h = j.data && j.data.homePage;
     if (h) {
