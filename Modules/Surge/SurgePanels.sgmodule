@@ -1,11 +1,11 @@
 #!name=监控面板
-#!desc=活跃连接打断。kill_regex 为打断匹配正则。v1.1.0
+#!desc=活跃连接打断，参数为打断匹配正则。v1.1.1（中文参数版）
 #!author=Tom
 #!category=Panel
-#!arguments=kill_regex:.*
+#!arguments=打断匹配正则:.*
 
 [Panel]
 活跃打断 = title="活跃连接",content="点击打断",style=info,script-name=kill-panel,update-interval=0
 
 [Script]
-kill-panel = type=generic,timeout=20,script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/kill-panel.js,script-update-interval=0,argument=kill_regex={{{kill_regex}}}
+kill-panel = type=generic,timeout=20,script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/kill-panel.js,script-update-interval=0,argument=kill_regex={{{打断匹配正则}}}

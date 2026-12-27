@@ -1,12 +1,12 @@
 #!name=滴滴出行首页精简
-#!desc=移除首页「靠谱租车」「省心包车」「滴滴酒店」「热门活动推荐」板块（Surge 版）
+#!desc=移除首页「靠谱租车」「省心包车」「滴滴酒店」「热门活动推荐」板块（Surge 版）（中文参数版）
 #!author=大橘为重
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DiDi.png
-#!arguments=hide_rental:true,hide_chartered:true,hide_hotel:true,hide_activity:true,hide_ads:false
-#!arguments-desc=hide_rental: 隐藏「靠谱租车」（true 开启 / false 关闭）\nhide_chartered: 隐藏「省心包车」（true 开启 / false 关闭）\nhide_hotel: 隐藏「滴滴酒店」（true 开启 / false 关闭）\nhide_activity: 隐藏「热门活动推荐」（true 开启 / false 关闭）\nhide_ads: 隐藏横幅/营销广告卡片（true 开启 / false 关闭）
+#!arguments=隐藏靠谱租车:true,隐藏省心包车:true,隐藏滴滴酒店:true,隐藏热门活动推荐:true,隐藏广告卡片:false
+#!arguments-desc=隐藏靠谱租车: 隐藏「靠谱租车」（true 开启 / false 关闭）\n隐藏省心包车: 隐藏「省心包车」（true 开启 / false 关闭）\n隐藏滴滴酒店: 隐藏「滴滴酒店」（true 开启 / false 关闭）\n隐藏热门活动推荐: 隐藏「热门活动推荐」（true 开启 / false 关闭）\n隐藏广告卡片: 隐藏横幅/营销广告卡片（true 开启 / false 关闭）
 
 [Script]
-didi-home = type=http-response, pattern=^https?:\/\/conf\.diditaxi\.com\.cn\/homepage\/v1\/(?:other\/(?:fast|slow)|core), requires-body=true, max-size=-1, timeout=10, argument=hide_rental={{{hide_rental}}}&hide_chartered={{{hide_chartered}}}&hide_hotel={{{hide_hotel}}}&hide_activity={{{hide_activity}}}&hide_ads={{{hide_ads}}}, script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/Didi.js
+didi-home = type=http-response, pattern=^https?:\/\/conf\.diditaxi\.com\.cn\/homepage\/v1\/(?:other\/(?:fast|slow)|core), requires-body=true, max-size=-1, timeout=10, argument=hide_rental={{{隐藏靠谱租车}}}&hide_chartered={{{隐藏省心包车}}}&hide_hotel={{{隐藏滴滴酒店}}}&hide_activity={{{隐藏热门活动推荐}}}&hide_ads={{{隐藏广告卡片}}}, script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/Didi.js
 
 [MITM]
 hostname = %APPEND% conf.diditaxi.com.cn

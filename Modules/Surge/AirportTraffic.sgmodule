@@ -1,0 +1,11 @@
+#!name=机场流量监控
+#!desc=单面板显示最多 3 个机场的流量, 只展示已填写订阅链接的机场。订阅链接参数直接填原文, 无需编码。（中文参数版）
+#!category=Panel
+#!arguments=机场1名称:机场1,机场1订阅链接:YOUR_SUB_URL_1,机场1重置日:0,机场2名称:机场2,机场2订阅链接:YOUR_SUB_URL_2,机场2重置日:0,机场3名称:机场3,机场3订阅链接:YOUR_SUB_URL_3,机场3重置日:0
+#!arguments-desc=每个机场一组参数: 机场名称 / 订阅链接原文 (含 token, 只填在你手机本地) / 重置日每月重置日 1-31, 0 为不显示。只填一个机场就只显示一条, 填几个显示几个。
+
+[Panel]
+机场流量 = title="机场流量",content="点击刷新获取流量",style=info,script-name=airport-traffic,update-interval=3600
+
+[Script]
+airport-traffic = type=generic,timeout=20,script-path=https://82-108-73-22.sslip.io/airport-traffic-v12.js,script-update-interval=0,argument={{{机场1名称}}}|{{{机场1重置日}}}|{{{机场1订阅链接}}};;;{{{机场2名称}}}|{{{机场2重置日}}}|{{{机场2订阅链接}}};;;{{{机场3名称}}}|{{{机场3重置日}}}|{{{机场3订阅链接}}}
