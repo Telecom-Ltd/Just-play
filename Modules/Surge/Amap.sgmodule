@@ -1,0 +1,20 @@
+#!name=高德出行精简
+#!desc=首页/探索/打车三页板块可隐藏（中文参数）+ 关闭开屏广告。开屏素材可能已缓存本地，首次装后清一次高德缓存才完全生效。v1.0.0
+#!author=Tom
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Amap.png
+#!arguments=关闭开屏广告:true,隐藏打车优惠横幅:true,隐藏打车权益横幅:true,隐藏打车营销皮肤:true,隐藏打车轮播提示:true,隐藏首页消息卡片:true,隐藏首页地图气泡:false,隐藏首页图层入口:false,隐藏探索推荐卡:false
+#!arguments-desc=关闭开屏广告: 清空开屏广告下发与闪屏图（true 开启 / false 关闭）\n隐藏打车优惠横幅: 打车页券包/任务/会员等优惠横幅（true 开启 / false 关闭）\n隐藏打车权益横幅: 打车页接送机权益等横幅（true 开启 / false 关闭）\n隐藏打车营销皮肤: 打车页营销皮肤与顶部区域（true 开启 / false 关闭）\n隐藏打车轮播提示: 打车页轮播提示文案（true 开启 / false 关闭）\n隐藏首页消息卡片: 首页榜单推荐等消息卡片（true 开启 / false 关闭）\n隐藏首页地图气泡: 首页地图上的气泡卡片/图标（默认关，true 开启 / false 关闭）\n隐藏首页图层入口: 首页天气/热力等图层入口（默认关，true 开启 / false 关闭）\n隐藏探索推荐卡: 探索页 AI 推荐卡片（默认关，true 开启 / false 关闭）
+
+[Script]
+amap-ride-promo = type=http-response, pattern=^https?:\/\/m5-zb\.amap\.com\/ws\/promotion-web\/resource, requires-body=true, max-size=-1, timeout=10, argument=ride_promo={{{隐藏打车优惠横幅}}}, script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/Amap.js
+amap-ride-friendly = type=http-response, pattern=^https?:\/\/m5-zb\.amap\.com\/ws\/boss\/order_web\/friendly_information, requires-body=true, max-size=-1, timeout=10, argument=ride_benefit={{{隐藏打车权益横幅}}}&ride_skin={{{隐藏打车营销皮肤}}}&ride_tips={{{隐藏打车轮播提示}}}, script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/Amap.js
+amap-ride-content = type=http-response, pattern=^https?:\/\/m5-zb\.amap\.com\/ws\/boss\/car\/order\/content_info, requires-body=true, max-size=-1, timeout=10, argument=ride_skin={{{隐藏打车营销皮肤}}}&ride_benefit={{{隐藏打车权益横幅}}}, script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/Amap.js
+amap-home-assets = type=http-response, pattern=^https?:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/main-page-assets, requires-body=true, max-size=-1, timeout=10, argument=home_msg={{{隐藏首页消息卡片}}}, script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/Amap.js
+amap-home-aiqs = type=http-response, pattern=^https?:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/main-page-aiqs, requires-body=true, max-size=-1, timeout=10, argument=home_bubble={{{隐藏首页地图气泡}}}, script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/Amap.js
+amap-home-layer = type=http-response, pattern=^https?:\/\/center\.amap\.com\/ws\/oss\/maplayer\/list, requires-body=true, max-size=-1, timeout=10, argument=home_layer={{{隐藏首页图层入口}}}, script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/Amap.js
+amap-explore = type=http-response, pattern=^https?:\/\/ai\.amap\.com\/v1\/ai_rec\/home_qs, requires-body=true, max-size=-1, timeout=10, argument=explore_card={{{隐藏探索推荐卡}}}, script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/Amap.js
+amap-splash = type=http-response, pattern=^https?:\/\/amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/splash_screen_rt, requires-body=true, max-size=-1, timeout=10, argument=splash={{{关闭开屏广告}}}, script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/Amap.js
+amap-startup = type=http-response, pattern=^https?:\/\/m5\.amap\.com\/ws\/shield\/dsp\/app\/startup\/init, requires-body=true, max-size=-1, timeout=10, argument=splash={{{关闭开屏广告}}}, script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/Amap.js
+
+[MITM]
+hostname = %APPEND% m5-zb.amap.com, m5.amap.com, center.amap.com, ai.amap.com, amap-aos-info-nogw.amap.com

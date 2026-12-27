@@ -1,0 +1,11 @@
+{
+  "_note": "合成 fixture，仅保留抓包确认的结构，无真实数据",
+  "promotion": {"code":"1","data":{"banner":[{"banner_type":"ad"}],"config":{"first":[],"second":[1],"third":[]}}},
+  "friendly": {"code":1,"data":{"homePage":{"banners":[],"integratedBanners":[{"title":"权益"}],"skins":[{"id":"x"}],"skinAndTips":{"skin":{},"tips":[1]},"carouselTips":{"content":[1]},"tips":{"content":[1]},"integratedTips":[1],"tools":{}}}},
+  "content_info": {"code":1,"data":{"lubanData":{"topArea":{},"skin":{"dataList":[1]}}}},
+  "main_page_assets": {"code":"1","data":{"pull3":{"msgs":[{"body":"榜单推荐"}],"category_conf":[{"name":"系统消息"}]}}},
+  "main_page_aiqs": {"code":"1","data":{"cardList":[],"mapBizList":[{"dataKey":"OffsiteHotel"}]}},
+  "maplayer": {"code":"1","layer_list":[{"name":"天气地图"}]},
+  "splash": {"data":{"custom_list":[{"img":"ad.jpg"}],"status":"ok"}},
+  "startup": {"code":1,"data":{"app_conf_init":{"datas":{"flashpic":[1],"splash_screen_source":1}}}}
+}
