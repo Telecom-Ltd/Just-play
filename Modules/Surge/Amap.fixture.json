@@ -1,206 +1,266 @@
 {
-  "_note": "合成 fixture，仅保留抓包确认的结构，无真实数据",
-  "promotion": {
-    "code": "1",
-    "data": {
-      "banner": [
-        {
-          "banner_type": "ad"
-        }
-      ],
-      "config": {
-        "first": [],
-        "second": [
-          1
-        ],
-        "third": []
-      }
+ "_note": "合成 fixture，仅保留抓包确认的结构，无真实数据",
+ "promotion": {
+  "code": "1",
+  "data": {
+   "banner": [
+    {
+     "banner_type": "ad"
     }
-  },
-  "friendly": {
-    "code": 1,
-    "data": {
-      "homePage": {
-        "banners": [],
-        "integratedBanners": [
-          {
-            "title": "权益"
-          }
-        ],
-        "skins": [
-          {
-            "id": "x"
-          }
-        ],
-        "skinAndTips": {
-          "skin": {},
-          "tips": [
-            1
-          ]
-        },
-        "carouselTips": {
-          "content": [
-            1
-          ]
-        },
-        "tips": {
-          "content": [
-            1
-          ]
-        },
-        "integratedTips": [
-          1
-        ],
-        "tools": {}
-      }
-    }
-  },
-  "content_info": {
-    "code": 1,
-    "data": {
-      "lubanData": {
-        "topArea": {},
-        "skin": {
-          "dataList": [
-            1
-          ]
-        }
-      }
-    }
-  },
-  "main_page_assets": {
-    "code": "1",
-    "data": {
-      "pull3": {
-        "msgs": [
-          {
-            "body": "榜单推荐"
-          }
-        ],
-        "category_conf": [
-          {
-            "name": "系统消息"
-          }
-        ]
-      }
-    }
-  },
-  "main_page_aiqs": {
-    "code": "1",
-    "data": {
-      "cardList": [],
-      "mapBizList": [
-        {
-          "dataKey": "OffsiteHotel"
-        }
-      ]
-    }
-  },
-  "maplayer": {
-    "code": "1",
-    "layer_list": [
-      {
-        "name": "天气地图"
-      }
-    ]
-  },
-  "splash": {
-    "data": {
-      "custom_list": [
-        {
-          "img": "ad.jpg"
-        }
-      ],
-      "status": "ok"
-    }
-  },
-  "startup": {
-    "code": 1,
-    "data": {
-      "app_conf_init": {
-        "datas": {
-          "flashpic": [
-            1
-          ],
-          "splash_screen_source": 1
-        }
-      }
-    }
-  },
-  "home_explore_sse": "event: data\ndata: {\"component\":{\"id\":\"x\",\"type\":\"container\"}}\n\nevent: data\ndata: {\"is_done\":true}",
-  "af_ai_search": {
-    "code": "1",
-    "data": {
-      "template": "homeExplore",
-      "regions": {
-        "content": [
-          "quickLink",
-          "weather",
-          "rankEntry"
-        ]
-      },
-      "modules": {
-        "quickLink": {
-          "card_id": "HomeExploreQuickLink",
-          "data": {
-            "list": []
-          }
-        },
-        "weather": {
-          "card_id": "WeatherCard",
-          "data": {}
-        }
-      }
-    }
-  },
-  "promotion_home": {
-    "code": 1,
-    "data": {
-      "banner": {
-        "code": "1",
-        "data": {
-          "banner": [
-            {
-              "banner_type": "task"
-            },
-            {
-              "banner_type": "union"
-            },
-            {
-              "banner_type": "coupon"
-            },
-            {
-              "banner_type": "ad"
-            },
-            {
-              "banner_type": "vip"
-            },
-            {
-              "banner_type": "vip_exchange"
-            }
-          ],
-          "config": {
-            "first": [],
-            "second": [
-              "task",
-              "union",
-              "coupon",
-              "ad",
-              "vip",
-              "vip_exchange"
-            ],
-            "third": []
-          }
-        }
-      },
-      "other": {
-        "code": "1",
-        "data": {
-          "icon": {
-            "icon_list": []
-          }
-        }
-      }
-    }
+   ],
+   "config": {
+    "first": [],
+    "second": [
+     1
+    ],
+    "third": []
+   }
   }
+ },
+ "friendly": {
+  "code": 1,
+  "data": {
+   "homePage": {
+    "banners": [],
+    "integratedBanners": [
+     {
+      "title": "权益"
+     }
+    ],
+    "skins": [
+     {
+      "id": "x"
+     }
+    ],
+    "skinAndTips": {
+     "skin": {},
+     "tips": [
+      1
+     ]
+    },
+    "carouselTips": {
+     "content": [
+      1
+     ]
+    },
+    "tips": {
+     "content": [
+      1
+     ]
+    },
+    "integratedTips": [
+     1
+    ],
+    "tools": {}
+   }
+  }
+ },
+ "content_info": {
+  "code": 1,
+  "data": {
+   "lubanData": {
+    "topArea": {},
+    "skin": {
+     "dataList": [
+      1
+     ]
+    }
+   }
+  }
+ },
+ "main_page_assets": {
+  "code": "1",
+  "data": {
+   "pull3": {
+    "msgs": [
+     {
+      "body": "榜单推荐"
+     }
+    ],
+    "category_conf": [
+     {
+      "name": "系统消息"
+     }
+    ]
+   }
+  }
+ },
+ "main_page_aiqs": {
+  "code": "1",
+  "data": {
+   "cardList": [],
+   "mapBizList": [
+    {
+     "dataKey": "OffsiteHotel"
+    }
+   ]
+  }
+ },
+ "maplayer": {
+  "code": "1",
+  "layer_list": [
+   {
+    "name": "天气地图"
+   }
+  ]
+ },
+ "splash": {
+  "data": {
+   "custom_list": [
+    {
+     "img": "ad.jpg"
+    }
+   ],
+   "status": "ok"
+  }
+ },
+ "startup": {
+  "code": 1,
+  "data": {
+   "app_conf_init": {
+    "datas": {
+     "flashpic": [
+      1
+     ],
+     "splash_screen_source": 1
+    }
+   }
+  }
+ },
+ "home_explore_sse": "event: data\ndata: {\"component\":{\"id\":\"x\",\"type\":\"container\"}}\n\nevent: data\ndata: {\"is_done\":true}",
+ "af_ai_search": {
+  "code": "1",
+  "data": {
+   "template": "homeExplore",
+   "regions": {
+    "content": [
+     "quickLink",
+     "weather",
+     "rankEntry"
+    ]
+   },
+   "modules": {
+    "quickLink": {
+     "card_id": "HomeExploreQuickLink",
+     "data": {
+      "list": []
+     }
+    },
+    "weather": {
+     "card_id": "WeatherCard",
+     "data": {}
+    }
+   }
+  }
+ },
+ "promotion_home": {
+  "code": 1,
+  "data": {
+   "banner": {
+    "code": "1",
+    "data": {
+     "banner": [
+      {
+       "banner_type": "task"
+      },
+      {
+       "banner_type": "union"
+      },
+      {
+       "banner_type": "coupon"
+      },
+      {
+       "banner_type": "ad"
+      },
+      {
+       "banner_type": "vip"
+      },
+      {
+       "banner_type": "vip_exchange"
+      }
+     ],
+     "config": {
+      "first": [],
+      "second": [
+       "task",
+       "union",
+       "coupon",
+       "ad",
+       "vip",
+       "vip_exchange"
+      ],
+      "third": []
+     }
+    }
+   },
+   "other": {
+    "code": "1",
+    "data": {
+     "icon": {
+      "icon_list": []
+     }
+    }
+   }
+  }
+ },
+ "profile_index": {
+  "code": 1,
+  "data": {
+   "cardList": [
+    {
+     "dataKey": "MineNewFootprintCard",
+     "dataType": "MineNewFootprintCard",
+     "content": {
+      "card_data": {}
+     }
+    },
+    {
+     "dataKey": "MineNewBEntranceCard",
+     "content": {
+      "entranceList": [
+       {
+        "title": "订单"
+       },
+       {
+        "title": "收藏"
+       }
+      ]
+     }
+    },
+    {
+     "dataKey": "MineNewDoubleRowCard",
+     "content": {
+      "itemList": [
+       {
+        "headTitle": "我的车",
+        "inlineElement": [
+         {
+          "mainTitle": "租车"
+         },
+         {
+          "mainTitle": "卖车"
+         }
+        ]
+       },
+       {
+        "headTitle": "借钱",
+        "mainTitle": "最高借19.8万"
+       }
+      ]
+     }
+    },
+    {
+     "dataKey": "PopularActivitiesCard",
+     "content": {
+      "title": "互动专区",
+      "item": [
+       {
+        "title": "拆福袋"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
 }

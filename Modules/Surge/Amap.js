@@ -14,7 +14,8 @@
     ride_tips: true, home_msg: true, home_bubble: false, home_layer: false,
     explore_card: true, ride_task: true, ride_union: true, ride_coupon_bubble: true,
     home_feed: true, home_ai_search: true,
-    ride_package: true, ride_member_banner: true, ride_vip_card: true, ride_mileage: true
+    ride_package: true, ride_member_banner: true, ride_vip_card: true, ride_mileage: true,
+    mine_car: true, mine_loan: true, mine_interact: true
   };
   function toBool(v, def) {
     if (v === undefined || v === null || v === "") return def;
@@ -141,6 +142,30 @@
       // 整卡去掉：template 一并清空，避免前端拿空 modules 渲染异常卡
       j.data = { template: "", regions: { content: [] }, modules: {} };
       changed = true;
+    }
+  } else if (url.indexOf("/ws/shield/dsp/profile/index/nodefaasv3") !== -1) {
+    // 我的页：data.cardList 卡片列表。MineNewDoubleRowCard 的 itemList 含我的车/借钱；
+    // PopularActivitiesCard（content.title=互动专区）整卡移除。足迹/语音包车标/入口卡保留。
+    if (j.data && Array.isArray(j.data.cardList)) {
+      var beforeCards = j.data.cardList.length;
+      j.data.cardList = j.data.cardList.filter(function (card) {
+        if (!card) return true;
+        var cont = card.content || {};
+        if (CFG.mine_interact && (card.dataKey === "PopularActivitiesCard" || cont.title === "互动专区")) return false;
+        if (Array.isArray(cont.itemList)) {
+          var bl = cont.itemList.length;
+          cont.itemList = cont.itemList.filter(function (it) {
+            if (!it) return true;
+            if (CFG.mine_car && it.headTitle === "我的车") return false;
+            if (CFG.mine_loan && it.headTitle === "借钱") return false;
+            return true;
+          });
+          if (cont.itemList.length !== bl) changed = true;
+          if (bl > 0 && cont.itemList.length === 0) return false;
+        }
+        return true;
+      });
+      if (j.data.cardList.length !== beforeCards) changed = true;
     }
   } else if (url.indexOf("/ws/shield/dsp/app/startup/init") !== -1) {
     var d = j.data && j.data.app_conf_init && j.data.app_conf_init.datas;
