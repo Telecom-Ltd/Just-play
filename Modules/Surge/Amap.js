@@ -12,7 +12,8 @@
   var DEFAULTS = {
     splash: true, ride_promo: true, ride_benefit: true, ride_skin: true,
     ride_tips: true, home_msg: true, home_bubble: false, home_layer: false,
-    explore_card: false, ride_task: true, ride_union: true, ride_coupon_bubble: true
+    explore_card: false, ride_task: true, ride_union: true, ride_coupon_bubble: true,
+    home_feed: true, home_ai_search: true
   };
   function toBool(v, def) {
     if (v === undefined || v === null || v === "") return def;
@@ -56,6 +57,16 @@
     if (!CFG.splash) { $done({}); return; }
     var nb = body.replace(/"custom_list"\s*:\s*\[[^\]]*\]/, '"custom_list":[]');
     $done(nb === body ? {} : { body: nb });
+    return;
+  }
+
+  // 首页动态信息流：ai_rec/home_explore SSE 卡片流，滤掉全部 component 事件块
+  if (url.indexOf("/v1/ai_rec/home_explore") !== -1) {
+    if (!CFG.home_feed) { $done({}); return; }
+    var fblocks = body.split(/\r?\n\r?\n/);
+    var fkept = fblocks.filter(function (b) { return b.indexOf('"component"') === -1; });
+    if (fkept.length === fblocks.length) { $done({}); return; }
+    $done({ body: fkept.join("\n\n") });
     return;
   }
 
@@ -107,6 +118,11 @@
     if (CFG.home_bubble && j.data) { clear(j.data, "mapBizList"); clear(j.data, "cardList"); }
   } else if (url.indexOf("/ws/oss/maplayer/list") !== -1) {
     if (CFG.home_layer) clear(j, "layer_list");
+  } else if (url.indexOf("/ws/c3frontend/af-ai-search/search") !== -1) {
+    if (CFG.home_ai_search && j.data) {
+      if (j.data.modules && Object.keys(j.data.modules).length) { j.data.modules = {}; changed = true; }
+      if (j.data.regions) clear(j.data.regions, "content");
+    }
   } else if (url.indexOf("/ws/shield/dsp/app/startup/init") !== -1) {
     var d = j.data && j.data.app_conf_init && j.data.app_conf_init.datas;
     if (CFG.splash && d) {
