@@ -152,5 +152,55 @@
         }
       }
     }
+  },
+  "promotion_home": {
+    "code": 1,
+    "data": {
+      "banner": {
+        "code": "1",
+        "data": {
+          "banner": [
+            {
+              "banner_type": "task"
+            },
+            {
+              "banner_type": "union"
+            },
+            {
+              "banner_type": "coupon"
+            },
+            {
+              "banner_type": "ad"
+            },
+            {
+              "banner_type": "vip"
+            },
+            {
+              "banner_type": "vip_exchange"
+            }
+          ],
+          "config": {
+            "first": [],
+            "second": [
+              "task",
+              "union",
+              "coupon",
+              "ad",
+              "vip",
+              "vip_exchange"
+            ],
+            "third": []
+          }
+        }
+      },
+      "other": {
+        "code": "1",
+        "data": {
+          "icon": {
+            "icon_list": []
+          }
+        }
+      }
+    }
   }
 }
