@@ -107,6 +107,9 @@ var CONFIG = {
     policy: (typeof ARG.policy === 'string') ? ARG.policy.trim() : '',
     notify: argBool(ARG.notify)
 };
+// Surge 模块参数不接受空默认值，target_ip/policy 用 auto 占位，脚本里当留空处理
+if (/^(auto|-)$/i.test(CONFIG.targetIP)) CONFIG.targetIP = '';
+if (/^(auto|-)$/i.test(CONFIG.policy)) CONFIG.policy = '';
 var ENV = (typeof $environment !== 'undefined' && $environment) ? $environment : {};
 var PARAMS = ENV.params || {};
 function normalizeNodeInfo(raw) {
