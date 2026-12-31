@@ -1465,6 +1465,12 @@ function panelContent(plain) {
     return lines.join('\n');
 }
 function panelDone(title, plain, icon, color, panelPlain) {
+    if (typeof CAPTURE !== 'undefined' && CAPTURE) {
+        CAPTURE.title = title;
+        CAPTURE.plain = plain;
+        CAPTURE.panelPlain = panelPlain;
+        return;
+    }
     dbg(plain);
     $done({
         title: title,
@@ -1474,6 +1480,10 @@ function panelDone(title, plain, icon, color, panelPlain) {
     });
 }
 function panelError(msg) {
+    if (typeof CAPTURE !== 'undefined' && CAPTURE) {
+        CAPTURE.error = String(msg || '');
+        return;
+    }
     var title = String(msg || '检测失败').split('：')[0] || '检测失败';
     $done({
         title: title,
@@ -1808,6 +1818,125 @@ function buildSplitPanelPlain(model) {
     }
     return maskSensitiveText(lines.join('\n'));
 }
+
+/* ------------------------------------------------------------------ */
+/* 合并面板（mode=all）：四项顺序跑完，面板只显示精简汇总，           */
+/* 完整报告拼成一份，notify 开启时一条通知复制。                      */
+/* ------------------------------------------------------------------ */
+var CAPTURE = null;
+function captureRun(fn) {
+    CAPTURE = {};
+    return Promise.resolve().then(fn).then(function () {
+        var c = CAPTURE;
+        CAPTURE = null;
+        return c;
+    }).catch(function (e) {
+        var c = CAPTURE || {};
+        CAPTURE = null;
+        if (!c.error)
+            c.error = String((e && e.message) || e);
+        return c;
+    });
+}
+function pickLine(text, re) {
+    var m = String(text || '').match(re);
+    return m ? m[1].trim() : '';
+}
+function summaryPurity(c) {
+    if (!c || c.error || !c.plain)
+        return '纯净度 检测失败';
+    var score = pickLine(c.plain, /综合参考：\s*(\d+\/100)/);
+    var ok = (c.plain.match(/^✓/gm) || []).length;
+    var risk = pickLine(c.plain, /^[×✕]\s*风险：(.+)$/m);
+    var s = '纯净度 ' + (score || '—') + ' · ' + ok + ' 站';
+    if (risk)
+        s += '\n⚠ ' + risk;
+    return s;
+}
+function summaryUnlock(c) {
+    if (!c || c.error || !c.plain)
+        return '解锁 检测失败';
+    var counts = pickLine(c.plain, /(✓\s*\d+\s*可用[^\n]*)/);
+    var bad = [];
+    var re = /^(.+?)\s*✕\s*$/gm, m;
+    while ((m = re.exec(c.plain)) !== null)
+        bad.push(m[1].trim());
+    var s = '解锁 ' + (counts || '—');
+    if (bad.length)
+        s += '\n✕ ' + bad.join('、');
+    return s;
+}
+function summaryRoute(c) {
+    if (!c || c.error || !c.plain)
+        return '入口落地 检测失败';
+    var places = [];
+    var re = /^位置：(.+)$/gm, m;
+    while ((m = re.exec(c.plain)) !== null)
+        places.push(m[1].trim());
+    if (places.length >= 2)
+        return '入口 ' + places[0] + ' → 落地 ' + places[1];
+    return '入口落地 ' + (places[0] || '—');
+}
+function summarySplit(c) {
+    if (!c || c.error || !(c.panelPlain || c.plain))
+        return '分流 检测失败';
+    var text = c.panelPlain || c.plain;
+    var head = pickLine(text, /^([^\n]*个应用[^\n]*)$/m);
+    var rows = [];
+    var re = /^(.+?) · \d+ 个(?: → (.+))?$/gm, m;
+    while ((m = re.exec(text)) !== null)
+        rows.push(m[1].trim() + (m[2] ? '→' + m[2].trim() : ''));
+    var s = '分流 ' + (head || '');
+    if (rows.length)
+        s += '\n' + rows.join(' · ');
+    return s;
+}
+function mainAll() {
+    var wantNotify = CONFIG.notify;
+    CONFIG.notify = false;
+    var parts = {};
+    return captureRun(main).then(function (c) {
+        parts.purity = c;
+        return captureRun(mainUnlock);
+    }).then(function (c) {
+        parts.unlock = c;
+        return captureRun(mainRoute);
+    }).then(function (c) {
+        parts.route = c;
+        return captureRun(mainSplit);
+    }).then(function (c) {
+        parts.split = c;
+        CONFIG.notify = wantNotify;
+        var ip = pickLine(parts.purity && parts.purity.title, /·\s*(\S+)$/);
+        var summary = [
+            summaryPurity(parts.purity),
+            summaryUnlock(parts.unlock),
+            summaryRoute(parts.route),
+            summarySplit(parts.split)
+        ].join('\n');
+        var full = [parts.purity, parts.unlock, parts.route, parts.split].map(function (c) {
+            return c && c.plain ? c.plain : (c && c.error ? '检测失败：' + c.error : '');
+        }).filter(Boolean).join('\n\n━━━━━━━━━━\n\n');
+        if (wantNotify) {
+            try {
+                if (typeof $notification !== 'undefined' && $notification && $notification.post)
+                    $notification.post('IP 检测工具箱' + (ip ? ' · ' + ip : ''), NODE_NAME ? '线路：' + NODE_NAME : '当前线路', summary.replace(/\n/g, ' · '), { action: 'clipboard', text: full });
+            } catch (e) { }
+        }
+        var score = Number(pickLine(parts.purity && parts.purity.plain, /综合参考：\s*(\d+)\/100/));
+        var color = !score ? '#86868B' : score >= 80 ? '#1F8F3C' : score >= 60 ? '#B26A00' : '#E5484D';
+        dbg(full);
+        $done({
+            title: 'IP 检测工具箱' + (ip ? ' · ' + ip : ''),
+            content: summary,
+            icon: 'leaf.fill',
+            'icon-color': color
+        });
+    }).catch(function (e) {
+        CONFIG.notify = wantNotify;
+        panelError(maskSensitiveText('IP 检测失败：' + ((e && e.message) || e)));
+    });
+}
 function splitIsBuiltinPolicy(name) {
     var p = String(name || '').toUpperCase();
     return p === 'DIRECT' || p.indexOf('REJECT') === 0;
@@ -2123,7 +2252,9 @@ function main() {
         panelError(msg);
     });
 }
-if (MODE === 'unlock')
+if (MODE === 'all')
+    mainAll();
+else if (MODE === 'unlock')
     mainUnlock();
 else if (MODE === 'route')
     mainRoute();
