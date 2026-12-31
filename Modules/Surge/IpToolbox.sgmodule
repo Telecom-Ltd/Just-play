@@ -1,13 +1,13 @@
 #!name=IP 检测工具箱 Pro
-#!desc=四个面板点刷新检测：纯净度（CleanIP/CheckMyIP/cdnping/IPPure/Net.Coffee/ping123/IPFinal 七站聚合）、解锁能力、入口落地、分流检测（读 Surge 规则实测 40 个应用命中策略组）。原版 RikkaSaiko1 Loon 插件 v1.0.6 转换，Surge 面板纯文本显示。v1.0.1
-#!version=1.0.1
+#!desc=四个面板点刷新检测：纯净度（CleanIP/CheckMyIP/cdnping/IPPure/Net.Coffee/ping123/IPFinal 七站聚合）、解锁能力、入口落地、分流检测（读 Surge 规则实测 40 个应用命中策略组）。原版 RikkaSaiko1 Loon 插件 v1.0.6 转换，Surge 面板纯文本显示。v1.0.2
+#!version=1.0.2
 #!author=RikkaSaiko1（原版）/ Tom（Surge 转换）
 #!homepage=https://github.com/RikkaSaiko1/clash_config
 #!icon=https://cdn.jsdelivr.net/gh/RikkaSaiko1/clash_config@bc3a03b2575a8dbdd02874154eee11213d0e89be/Loon/ip-purity-icon.png
 #!category=Panel
 #!requirement=CORE_VERSION>=22
-#!arguments=指定IP:"",指定策略组或节点:"",单站超时秒:10,IP遮掩:false,结果通知:false,调试日志:false
-#!arguments-desc=指定IP: 留空自动检测当前出口 IP；填了则纯净度/解锁/落地都查这个 IP\n指定策略组或节点: 留空按规则走当前出口；填策略组名或节点名（如 Proxy Select）则检测请求固定走该线路，名称须与配置里完全一致\n单站超时秒: 每个站点的请求超时（秒）\nIP遮掩: true 只显示部分 IP，截图防泄露（默认 false）\n结果通知: true 检测完额外发一条系统通知，点通知复制完整报告（默认 false，只看面板）\n调试日志: true 输出调试日志（默认 false）
+#!arguments=target_ip:"",policy:"",timeout_sec:10,mask_ip:false,notify:false,debug_log:false
+#!arguments-desc=target_ip 指定IP: 留空自动检测当前出口 IP；填了则纯净度/解锁/落地都查这个 IP\npolicy 指定策略组或节点: 留空按规则走当前出口；填策略组名或节点名（如 Proxy Select）则检测请求固定走该线路，名称须与配置里完全一致\ntimeout_sec 单站超时秒: 每个站点的请求超时（秒）\nmask_ip IP遮掩: true 只显示部分 IP，截图防泄露（默认 false）\nnotify 结果通知: true 检测完额外发一条系统通知，点通知复制完整报告（默认 false，只看面板）\ndebug_log 调试日志: true 输出调试日志（默认 false）
 
 [Panel]
 纯净度检测 = title="纯净度检测",content="点击刷新检测当前出口 IP 纯净度",script-name=ip-toolbox-purity
@@ -16,7 +16,7 @@
 分流检测 = title="分流检测",content="点击刷新实测 40 个应用命中策略组",script-name=ip-toolbox-split
 
 [Script]
-ip-toolbox-purity = type=generic,timeout=120,engine=jsc,script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/ip-toolbox.js?v=1,script-update-interval=0,argument="mode=purity&targetIP={{{指定IP}}}&policy={{{指定策略组或节点}}}&timeoutSec={{{单站超时秒}}}&maskIP={{{IP遮掩}}}&notify={{{结果通知}}}&debugLog={{{调试日志}}}"
-ip-toolbox-unlock = type=generic,timeout=120,engine=jsc,script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/ip-toolbox.js?v=1,script-update-interval=0,argument="mode=unlock&targetIP={{{指定IP}}}&policy={{{指定策略组或节点}}}&timeoutSec={{{单站超时秒}}}&maskIP={{{IP遮掩}}}&notify={{{结果通知}}}&debugLog={{{调试日志}}}"
-ip-toolbox-route = type=generic,timeout=120,engine=jsc,script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/ip-toolbox.js?v=1,script-update-interval=0,argument="mode=route&targetIP={{{指定IP}}}&policy={{{指定策略组或节点}}}&timeoutSec={{{单站超时秒}}}&maskIP={{{IP遮掩}}}&notify={{{结果通知}}}&debugLog={{{调试日志}}}"
-ip-toolbox-split = type=generic,timeout=120,engine=jsc,script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/ip-toolbox.js?v=1,script-update-interval=0,argument="mode=split&maskIP={{{IP遮掩}}}&notify={{{结果通知}}}&debugLog={{{调试日志}}}"
+ip-toolbox-purity = type=generic,timeout=120,engine=jsc,script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/ip-toolbox.js?v=2,script-update-interval=86400,argument="mode=purity&targetIP={{{target_ip}}}&policy={{{policy}}}&timeoutSec={{{timeout_sec}}}&maskIP={{{mask_ip}}}&notify={{{notify}}}&debugLog={{{debug_log}}}"
+ip-toolbox-unlock = type=generic,timeout=120,engine=jsc,script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/ip-toolbox.js?v=2,script-update-interval=86400,argument="mode=unlock&targetIP={{{target_ip}}}&policy={{{policy}}}&timeoutSec={{{timeout_sec}}}&maskIP={{{mask_ip}}}&notify={{{notify}}}&debugLog={{{debug_log}}}"
+ip-toolbox-route = type=generic,timeout=120,engine=jsc,script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/ip-toolbox.js?v=2,script-update-interval=86400,argument="mode=route&targetIP={{{target_ip}}}&policy={{{policy}}}&timeoutSec={{{timeout_sec}}}&maskIP={{{mask_ip}}}&notify={{{notify}}}&debugLog={{{debug_log}}}"
+ip-toolbox-split = type=generic,timeout=120,engine=jsc,script-path=https://raw.githubusercontent.com/Telecom-Ltd/Just-play/main/Modules/Surge/ip-toolbox.js?v=2,script-update-interval=86400,argument="mode=split&maskIP={{{mask_ip}}}&notify={{{notify}}}&debugLog={{{debug_log}}}"
