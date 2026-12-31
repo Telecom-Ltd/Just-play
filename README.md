@@ -11,6 +11,7 @@
     - `Taobao.sgmodule` — 淘宝去广告（原版：杏九，大橘为重转换增补）
     - `Didi.sgmodule` — 滴滴出行首页精简
     - `XToBlink.sgmodule` — X 链接跳转 Blink（需卸载官方 X）
+    - `IpToolbox.sgmodule` — IP 检测工具箱 Pro：纯净度 / 解锁能力 / 入口落地 / 分流检测四面板（原版：RikkaSaiko1 Loon 插件，Tom 转换）
     - `dev-loopback.sgmodule` — 本机开发服务回环（原版：bb，大橘为重转换；新版 Surge 已移除 reflect，装上不生效）
     - `FuckTelegramBadIPs.sgmodule` / `TrueSurgePRO.sgmodule` — 修复版模块
   - **Modules/Loon/** — Loon 插件（`.plugin` / `.lpx`，最新插件语法）
